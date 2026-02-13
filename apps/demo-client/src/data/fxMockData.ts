@@ -1,44 +1,5 @@
-import type { CurrencyPair, Tenor, Direction, FxRollAlert, FxSwapPrice, TradeConfirmation, ToastNotification } from '../types';
-
-// ─── Constants ───────────────────────────────────────────────────
-
-export const CURRENCY_PAIRS: CurrencyPair[] = [
-  'EUR/USD', 'GBP/USD', 'USD/JPY', 'EUR/GBP', 'AUD/USD',
-  'NZD/USD', 'USD/CHF', 'USD/CAD', 'EUR/JPY', 'GBP/JPY',
-];
-
-export const CLIENT_POOL = [
-  { id: 'ACG-12345', name: 'Goldman Sachs Treasury' },
-  { id: 'ACG-67890', name: 'JP Morgan FX Desk' },
-  { id: 'ACG-11223', name: 'Citadel Securities' },
-  { id: 'ACG-44556', name: 'BlackRock Investment Mgmt' },
-  { id: 'ACG-77889', name: 'Bridgewater Associates' },
-  { id: 'ACG-99001', name: 'Deutsche Bank AG London' },
-  { id: 'ACG-33445', name: 'Barclays Capital FX' },
-  { id: 'ACG-55667', name: 'HSBC Global Markets' },
-  { id: 'ACG-22334', name: 'Morgan Stanley FX Trading' },
-  { id: 'ACG-88990', name: 'UBS Wealth Management' },
-] as const;
-
-const TENOR_PAIRS: [Tenor, Tenor][] = [
-  ['SPOT', '1W'], ['SPOT', '1M'], ['SPOT', '3M'], ['SPOT', '6M'], ['SPOT', '1Y'],
-  ['1W', '1M'], ['1W', '3M'], ['1M', '3M'], ['1M', '6M'], ['3M', '6M'],
-  ['3M', '1Y'], ['6M', '1Y'], ['1M', '1Y'],
-];
-
-const BASE_RATES: Record<CurrencyPair, number> = {
-  'EUR/USD': 1.0845, 'GBP/USD': 1.2650, 'USD/JPY': 149.50,
-  'EUR/GBP': 0.8570, 'AUD/USD': 0.6580, 'NZD/USD': 0.6120,
-  'USD/CHF': 0.8820, 'USD/CAD': 1.3550, 'EUR/JPY': 162.10,
-  'GBP/JPY': 189.00,
-};
-
-const TENOR_DAYS: Record<Tenor, number> = {
-  'SPOT': 2, '1W': 7, '2W': 14, '1M': 30, '2M': 60,
-  '3M': 90, '6M': 180, '9M': 270, '1Y': 365,
-};
-
-const NOTIONAL_TIERS = [1, 2, 3, 5, 7, 10, 15, 20, 25, 30, 50, 75, 100];
+import type { CurrencyPair, FxRollAlert, FxSwapPrice, TradeConfirmation, ToastNotification, Direction } from '../types';
+import { CURRENCY_PAIRS, CLIENT_POOL, TENOR_PAIRS, BASE_RATES, TENOR_DAYS, NOTIONAL_TIERS } from '@eliza/shared';
 
 // ─── Helpers ─────────────────────────────────────────────────────
 
@@ -61,9 +22,9 @@ export function getDealtCurrency(pair: CurrencyPair): string {
   return pair.split('/')[0];
 }
 
-export function tenorToDate(tenor: Tenor): string {
+export function tenorToDate(tenor: string): string {
   const now = new Date();
-  const days = TENOR_DAYS[tenor];
+  const days = TENOR_DAYS[tenor as keyof typeof TENOR_DAYS];
   const date = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
   return date.toISOString().split('T')[0];
 }

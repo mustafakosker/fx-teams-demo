@@ -4,7 +4,15 @@
       "Bash(npm create:*)",
       "Bash(npm install:*)",
       "Bash(npx tsc:*)",
-      "Bash(npm run build:*)"
+      "Bash(npm run build:*)",
+      "Bash(pnpm --version:*)",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm approve-builds:*)",
+      "Bash(pnpm config set:*)",
+      "Bash(pnpm --filter @eliza/demo-client build:*)",
+      "Bash(pnpm --filter @eliza/reporting build:*)",
+      "Bash(pnpm run build:*)",
+      "Bash(pnpm --filter @eliza/reporting dev:*)"
     ]
   }
 }
