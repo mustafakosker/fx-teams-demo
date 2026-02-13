@@ -1,0 +1,69 @@
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 16px;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.item:hover {
+  background-color: var(--teams-sidebar-item-hover);
+}
+
+.fileIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.textBlock {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teams-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--teams-text-secondary);
+}
+
+.dot {
+  color: var(--teams-text-tertiary);
+}
+
+.modifiedBy {
+  color: var(--teams-text-secondary);
+}
+
+.time {
+  color: var(--teams-text-tertiary);
+}
+
+.location {
+  font-size: 11px;
+  color: var(--teams-text-tertiary);
+}

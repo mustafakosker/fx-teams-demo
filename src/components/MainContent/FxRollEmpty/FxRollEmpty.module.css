@@ -1,0 +1,26 @@
+.empty {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 12px;
+  background-color: var(--teams-content-bg);
+}
+
+.icon {
+  color: var(--teams-text-tertiary);
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--teams-text-primary);
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--teams-text-secondary);
+}

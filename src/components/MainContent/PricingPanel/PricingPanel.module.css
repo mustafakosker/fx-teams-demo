@@ -1,0 +1,103 @@
+.panel {
+  background: var(--fx-card-bg);
+  border: 1px solid var(--fx-card-border);
+  border-left: 4px solid var(--fx-swap-points);
+  border-radius: 8px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeIn 0.3s ease;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--teams-text-primary);
+}
+
+.priceGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.priceRow {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+  padding: 6px 0;
+  align-items: baseline;
+}
+
+.highlight {
+  background: rgba(0, 178, 148, 0.08);
+  padding: 8px 12px;
+  border-radius: 4px;
+  margin: 0 -12px;
+}
+
+.priceLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--teams-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.priceValue {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--teams-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.swapPointsValue {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--fx-swap-points);
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.acceptBtn {
+  padding: 10px 32px;
+  background: var(--fx-buy);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.acceptBtn:hover {
+  opacity: 0.9;
+}
+
+.rejectBtn {
+  padding: 10px 32px;
+  background: transparent;
+  color: var(--teams-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--teams-border);
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.rejectBtn:hover {
+  background: var(--teams-sidebar-item-hover);
+  color: var(--teams-text-primary);
+}
+
+@media (max-width: 768px) {
+  .priceRow {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

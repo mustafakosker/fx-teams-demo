@@ -1,0 +1,7 @@
+.main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--teams-content-bg);
+  overflow: hidden;
+}

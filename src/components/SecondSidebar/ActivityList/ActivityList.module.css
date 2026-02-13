@@ -1,0 +1,61 @@
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 16px;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.item:hover {
+  background-color: var(--teams-sidebar-item-hover);
+}
+
+.unread {
+  background-color: var(--teams-mention-bg);
+}
+
+.textBlock {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.typeIcon {
+  color: var(--teams-brand-light);
+  display: flex;
+}
+
+.name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teams-text-primary);
+}
+
+.time {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--teams-text-tertiary);
+  flex-shrink: 0;
+}
+
+.summary {
+  font-size: 12px;
+  color: var(--teams-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

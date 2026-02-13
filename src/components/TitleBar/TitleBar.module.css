@@ -1,0 +1,97 @@
+.titleBar {
+  grid-area: titlebar;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background-color: var(--teams-titlebar-bg);
+  border-bottom: 1px solid var(--teams-border-subtle);
+  gap: 8px;
+  user-select: none;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 68px;
+}
+
+.navBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  color: var(--teams-text-tertiary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navBtn:hover {
+  background-color: var(--teams-sidebar-item-hover);
+  color: var(--teams-text-secondary);
+}
+
+.center {
+  flex: 1;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.iconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  color: var(--teams-text-secondary);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.iconBtn:hover {
+  background-color: var(--teams-sidebar-item-hover);
+  color: var(--teams-text-primary);
+}
+
+.userAvatar {
+  margin-left: 4px;
+  margin-right: 8px;
+}
+
+.windowControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+}
+
+.winBtn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transition: opacity 0.15s ease;
+  opacity: 0.8;
+}
+
+.winBtn:hover {
+  opacity: 1;
+}
+
+.minimize {
+  background-color: #FEBC2E;
+}
+
+.maximize {
+  background-color: #28C840;
+}
+
+.close {
+  background-color: #FF5F57;
+}

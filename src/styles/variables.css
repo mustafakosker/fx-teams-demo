@@ -1,0 +1,109 @@
+:root {
+  /* Brand */
+  --teams-brand-primary: #6264A7;
+  --teams-brand-hover: #585A96;
+  --teams-brand-active: #464775;
+  --teams-brand-light: #A6A7DC;
+
+  /* App Rail */
+  --teams-rail-bg: #2D2C2C;
+  --teams-rail-icon-default: #B3B0AD;
+  --teams-rail-icon-active: #FFFFFF;
+  --teams-rail-indicator: #6264A7;
+
+  /* Secondary Sidebar */
+  --teams-sidebar-bg: #1F1F1F;
+  --teams-sidebar-item-hover: #2D2C2C;
+  --teams-sidebar-item-active: #383737;
+
+  /* Main Content */
+  --teams-content-bg: #292929;
+  --teams-compose-bg: #1F1F1F;
+
+  /* Title Bar */
+  --teams-titlebar-bg: #1F1F1F;
+
+  /* Text */
+  --teams-text-primary: #FFFFFF;
+  --teams-text-secondary: #ADADAD;
+  --teams-text-tertiary: #8A8886;
+
+  /* Borders */
+  --teams-border: #3B3A39;
+  --teams-border-subtle: #2D2C2C;
+
+  /* Status */
+  --teams-success: #92C353;
+  --teams-away: #FCD116;
+  --teams-busy: #C4314B;
+  --teams-offline: #8A8886;
+
+  /* Misc */
+  --teams-badge-bg: #C4314B;
+  --teams-mention-bg: rgba(98, 100, 167, 0.2);
+
+  /* FX Roll */
+  --fx-accent: #0078D4;
+  --fx-accent-hover: #106EBE;
+  --fx-accent-light: rgba(0, 120, 212, 0.15);
+  --fx-buy: #4CAF50;
+  --fx-sell: #E74856;
+  --fx-swap-points: #00B294;
+  --fx-countdown-ok: #92C353;
+  --fx-countdown-warn: #FCD116;
+  --fx-countdown-danger: #C4314B;
+  --fx-card-bg: #2D2C2C;
+  --fx-card-border: #3B3A39;
+  --fx-toast-bg: #1F1F1F;
+  --fx-toast-shadow: rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Light Theme ─────────────────────────────────────────────── */
+[data-theme="light"] {
+  --teams-brand-primary: #6264A7;
+  --teams-brand-hover: #585A96;
+  --teams-brand-active: #464775;
+  --teams-brand-light: #6264A7;
+
+  --teams-rail-bg: #F0F0F0;
+  --teams-rail-icon-default: #616161;
+  --teams-rail-icon-active: #242424;
+  --teams-rail-indicator: #6264A7;
+
+  --teams-sidebar-bg: #FAFAFA;
+  --teams-sidebar-item-hover: #F0F0F0;
+  --teams-sidebar-item-active: #E8E8E8;
+
+  --teams-content-bg: #FFFFFF;
+  --teams-compose-bg: #F5F5F5;
+  --teams-titlebar-bg: #F5F5F5;
+
+  --teams-text-primary: #242424;
+  --teams-text-secondary: #616161;
+  --teams-text-tertiary: #8A8886;
+
+  --teams-border: #E0E0E0;
+  --teams-border-subtle: #EBEBEB;
+
+  --teams-success: #6BB700;
+  --teams-away: #FFAA44;
+  --teams-busy: #C4314B;
+  --teams-offline: #8A8886;
+
+  --teams-badge-bg: #C4314B;
+  --teams-mention-bg: rgba(98, 100, 167, 0.1);
+
+  --fx-accent: #0078D4;
+  --fx-accent-hover: #005A9E;
+  --fx-accent-light: rgba(0, 120, 212, 0.08);
+  --fx-buy: #107C10;
+  --fx-sell: #D13438;
+  --fx-swap-points: #00856A;
+  --fx-countdown-ok: #6BB700;
+  --fx-countdown-warn: #FFAA44;
+  --fx-countdown-danger: #D13438;
+  --fx-card-bg: #FFFFFF;
+  --fx-card-border: #E0E0E0;
+  --fx-toast-bg: #FFFFFF;
+  --fx-toast-shadow: rgba(0, 0, 0, 0.15);
+}

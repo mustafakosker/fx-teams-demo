@@ -1,0 +1,74 @@
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.team {
+  display: flex;
+  flex-direction: column;
+}
+
+.teamHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.teamHeader:hover {
+  background-color: var(--teams-sidebar-item-hover);
+}
+
+.chevron {
+  display: flex;
+  align-items: center;
+  color: var(--teams-text-tertiary);
+  transition: transform 0.15s ease;
+  transform: rotate(0deg);
+}
+
+.expanded {
+  transform: rotate(90deg);
+}
+
+.teamIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.teamName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teams-text-primary);
+}
+
+.channels {
+  display: flex;
+  flex-direction: column;
+}
+
+.channel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px 6px 52px;
+  font-size: 13px;
+  color: var(--teams-text-secondary);
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.channel:hover {
+  background-color: var(--teams-sidebar-item-hover);
+  color: var(--teams-text-primary);
+}

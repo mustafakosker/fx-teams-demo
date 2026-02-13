@@ -1,0 +1,76 @@
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  text-align: left;
+  transition: background-color 0.15s ease;
+  border-left: 3px solid transparent;
+}
+
+.item:hover {
+  background-color: var(--teams-sidebar-item-hover);
+}
+
+.selected {
+  background-color: var(--teams-sidebar-item-active);
+  border-left-color: var(--teams-brand-primary);
+}
+
+.textBlock {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--teams-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unread .name {
+  font-weight: 600;
+}
+
+.time {
+  font-size: 11px;
+  color: var(--teams-text-tertiary);
+  flex-shrink: 0;
+}
+
+.bottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.preview {
+  font-size: 12px;
+  color: var(--teams-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unread .preview {
+  color: var(--teams-text-primary);
+}

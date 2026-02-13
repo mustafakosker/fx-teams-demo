@@ -1,0 +1,22 @@
+.shell {
+  display: grid;
+  grid-template-rows: 48px 1fr;
+  grid-template-columns: 68px 320px 1fr;
+  grid-template-areas:
+    "titlebar titlebar titlebar"
+    "rail sidebar main";
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: var(--teams-content-bg);
+  transition: background-color 0.2s ease;
+}
+
+@media (max-width: 768px) {
+  .shell {
+    grid-template-columns: 56px 1fr;
+    grid-template-areas:
+      "titlebar titlebar"
+      "rail main";
+  }
+}
