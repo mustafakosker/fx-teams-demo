@@ -41,14 +41,14 @@ export default function ExecutionDashboard() {
   const [viewTradeAlert, setViewTradeAlert] = useState<FxRollAlert | null>(null);
   const [viewTradeConfirmation, setViewTradeConfirmation] = useState<TradeConfirmation | null>(null);
 
-  // Active alerts: new, viewed, priced, expired
-  const activeAlerts = state.alerts.filter(a =>
-    a.status === 'new' || a.status === 'viewed' || a.status === 'priced' || a.status === 'expired'
-  );
+  // Selected alert from sidebar — only show if still active (not accepted/rejected/dismissed)
+  const currentAlert = state.selectedAlertId
+    ? state.alerts.find(a => a.id === state.selectedAlertId && a.status !== 'accepted' && a.status !== 'rejected' && a.status !== 'dismissed') ?? null
+    : null;
 
-  // History alerts: accepted (completed) or rejected (dismissed)
+  // History alerts: accepted (completed), rejected, or dismissed
   const historyAlerts = state.alerts.filter(a =>
-    a.status === 'accepted' || a.status === 'rejected'
+    a.status === 'accepted' || a.status === 'rejected' || a.status === 'dismissed'
   );
 
   const handleRequestPrice = useCallback((alert: FxRollAlert) => {
@@ -83,7 +83,7 @@ export default function ExecutionDashboard() {
 
   const getHistoryStatus = (alert: FxRollAlert): 'completed' | 'dismissed' | 'missed' => {
     if (alert.status === 'accepted') return 'completed';
-    if (alert.status === 'rejected') return 'dismissed';
+    if (alert.status === 'rejected' || alert.status === 'dismissed') return 'dismissed';
     return 'missed';
   };
 
@@ -106,22 +106,20 @@ export default function ExecutionDashboard() {
         </div>
       </div>
 
-      {/* Upcoming Trades Section */}
+      {/* Selected Trade Section */}
       <div className={styles.upcomingSection}>
-        {activeAlerts.length === 0 ? (
+        {!currentAlert ? (
           <div className={styles.emptyUpcoming}>
             <div className={mergeClasses(styles.emptyTitle, fluentStyles.emptyTitle)}>
-              Upcoming <span className={mergeClasses(styles.emptyArrow, fluentStyles.emptyArrow)}>&larr;</span> Trades
+              Select an alert <span className={mergeClasses(styles.emptyArrow, fluentStyles.emptyArrow)}>&larr;</span> from the sidebar
             </div>
           </div>
         ) : (
-          activeAlerts.map(alert => (
-            <UpcomingTradeCard
-              key={alert.id}
-              alert={alert}
-              onRequestPrice={handleRequestPrice}
-            />
-          ))
+          <UpcomingTradeCard
+            key={currentAlert.id}
+            alert={currentAlert}
+            onRequestPrice={handleRequestPrice}
+          />
         )}
       </div>
 

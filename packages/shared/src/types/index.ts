@@ -8,7 +8,7 @@ export type Tenor = 'SPOT' | '1W' | '2W' | '1M' | '2M' | '3M' | '6M' | '9M' | '1
 
 export type Direction = 'Buy' | 'Sell';
 
-export type AlertStatus = 'new' | 'viewed' | 'priced' | 'accepted' | 'rejected' | 'expired';
+export type AlertStatus = 'new' | 'viewed' | 'priced' | 'accepted' | 'rejected' | 'expired' | 'dismissed';
 
 export interface FxRollAlert {
   id: string;

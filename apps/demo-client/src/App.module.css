@@ -11,13 +11,6 @@
   transition: background-color 0.2s ease;
 }
 
-.noSidebar {
-  grid-template-columns: 68px 1fr;
-  grid-template-areas:
-    "titlebar titlebar"
-    "rail main";
-}
-
 @media (max-width: 768px) {
   .shell {
     grid-template-columns: 56px 1fr;

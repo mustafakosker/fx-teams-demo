@@ -71,7 +71,12 @@ export default function FxRollList() {
   const { state, dispatch } = useFxRoll();
   const fluentStyles = useStyles();
 
-  if (state.alerts.length === 0) {
+  // Only show non-actioned alerts
+  const activeAlerts = state.alerts.filter(a =>
+    a.status !== 'accepted' && a.status !== 'rejected' && a.status !== 'dismissed'
+  );
+
+  if (activeAlerts.length === 0) {
     return (
       <div className={styles.empty}>
         <Text className={mergeClasses(styles.emptyText, fluentStyles.emptyText)}>
@@ -86,7 +91,7 @@ export default function FxRollList() {
 
   return (
     <div className={styles.list}>
-      {state.alerts.map(alert => {
+      {activeAlerts.map(alert => {
         const isSelected = state.selectedAlertId === alert.id;
         const isUnread = !alert.isRead;
         const statusKey = statusStyleMap[alert.status];

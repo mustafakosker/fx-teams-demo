@@ -6,6 +6,7 @@ import ActivityList from './ActivityList/ActivityList';
 import CalendarPanel from './CalendarPanel/CalendarPanel';
 import CallsList from './CallsList/CallsList';
 import FilesList from './FilesList/FilesList';
+import FxRollList from './FxRollList/FxRollList';
 import styles from './SecondSidebar.module.css';
 
 interface SecondSidebarProps {
@@ -21,6 +22,7 @@ const viewTitles: Partial<Record<ViewType, string>> = {
   calendar: 'Calendar',
   calls: 'Calls',
   files: 'Files',
+  fxroll: 'FX Roll Alerts',
 };
 
 const useStyles = makeStyles({
@@ -45,6 +47,7 @@ export default function SecondSidebar({ activeView, selectedChatId, onSelectChat
         {activeView === 'calendar' && <CalendarPanel />}
         {activeView === 'calls' && <CallsList />}
         {activeView === 'files' && <FilesList />}
+        {activeView === 'fxroll' && <FxRollList />}
       </div>
     </aside>
   );
