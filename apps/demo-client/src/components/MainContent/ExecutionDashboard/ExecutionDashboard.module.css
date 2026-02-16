@@ -1,0 +1,97 @@
+.dashboard {
+  grid-area: main;
+  display: grid;
+  grid-template-rows: auto 1fr 310px;
+  overflow: hidden;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px 16px;
+  flex-shrink: 0;
+}
+
+.pageTitle {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.topBarActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.topBarAction {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.upcomingSection {
+  padding: 0 32px 32px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-content: start;
+  overflow-y: auto;
+}
+
+.emptyUpcoming {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+  flex: 1;
+}
+
+.emptyTitle {
+  font-size: 28px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.emptyArrow {
+  font-size: 28px;
+  font-weight: 400;
+  margin: 0 8px;
+}
+
+.historySection {
+  padding: 0 32px 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.historyEmpty {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.historySectionTitle {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.historyScroll {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  flex: 1;
+  align-items: stretch;
+}
+
+.historyScroll::-webkit-scrollbar {
+  height: 4px;
+}

@@ -4,7 +4,7 @@ import ContentHeader from './ContentHeader/ContentHeader';
 import MessageList from './MessageList/MessageList';
 import ComposeBox from './ComposeBox/ComposeBox';
 import EmptyState from './EmptyState/EmptyState';
-import FxRollDetail from './FxRollDetail/FxRollDetail';
+import ExecutionDashboard from './ExecutionDashboard/ExecutionDashboard';
 import styles from './MainContent.module.css';
 
 interface MainContentProps {
@@ -14,7 +14,7 @@ interface MainContentProps {
 
 export default function MainContent({ activeView, selectedChatId }: MainContentProps) {
   if (activeView === 'fxroll') {
-    return <FxRollDetail />;
+    return <ExecutionDashboard />;
   }
 
   const chat = chats.find(c => c.id === selectedChatId);

@@ -4,22 +4,16 @@
   gap: 12px;
   width: 360px;
   padding: 14px 16px;
-  background: var(--fx-toast-bg);
-  border: 1px solid var(--teams-border);
-  border-left: 4px solid var(--fx-accent);
+  border: 1px solid;
+  border-left: 4px solid;
   border-radius: 8px;
-  box-shadow: 0 4px 16px var(--fx-toast-shadow);
+  /* box-shadow set via makeStyles */
   cursor: pointer;
   animation: slideInRight 0.3s ease;
   transition: background-color 0.15s ease;
 }
 
-.toast:hover {
-  background: var(--teams-sidebar-item-hover);
-}
-
 .iconWrap {
-  color: var(--fx-accent);
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -40,40 +34,17 @@
 }
 
 .title {
-  font-size: 13px;
   font-weight: 700;
-  color: var(--teams-text-primary);
 }
 
 .time {
-  font-size: 11px;
-  color: var(--teams-text-tertiary);
   flex-shrink: 0;
 }
 
 .summary {
-  font-size: 12px;
-  color: var(--teams-text-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.closeBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 4px;
-  color: var(--teams-text-tertiary);
-  flex-shrink: 0;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.closeBtn:hover {
-  background: var(--teams-sidebar-item-active);
-  color: var(--teams-text-primary);
 }
 
 @media (max-width: 768px) {

@@ -12,10 +12,6 @@
   transition: background-color 0.15s ease;
 }
 
-.item:hover {
-  background-color: var(--teams-sidebar-item-hover);
-}
-
 .textBlock {
   flex: 1;
   min-width: 0;
@@ -26,11 +22,6 @@
 
 .name {
   font-size: 14px;
-  color: var(--teams-text-primary);
-}
-
-.missed {
-  color: var(--teams-busy);
 }
 
 .meta {
@@ -41,19 +32,12 @@
 
 .dirIcon {
   display: flex;
-  color: var(--teams-text-tertiary);
-}
-
-.missedIcon {
-  color: var(--teams-busy);
 }
 
 .time {
   font-size: 12px;
-  color: var(--teams-text-tertiary);
 }
 
 .duration {
   font-size: 12px;
-  color: var(--teams-text-secondary);
 }

@@ -12,7 +12,21 @@
       "Bash(pnpm --filter @eliza/demo-client build:*)",
       "Bash(pnpm --filter @eliza/reporting build:*)",
       "Bash(pnpm run build:*)",
-      "Bash(pnpm --filter @eliza/reporting dev:*)"
+      "Bash(pnpm --filter @eliza/reporting dev:*)",
+      "Bash(pnpm --filter @eliza/demo-client add:*)",
+      "Bash(pnpm --filter @eliza/demo-client exec tsc:*)",
+      "Bash(./node_modules/.bin/tsc:*)",
+      "Bash(npx --package typescript tsc:*)",
+      "Bash(pnpm run:*)",
+      "Bash(git stash:*)",
+      "Bash(git stash pop:*)",
+      "Bash(node -e:*)",
+      "Bash(pnpm --filter @eliza/demo-client dev:*)",
+      "Bash(pnpm tsc:*)",
+      "Bash(pnpm --filter @eliza/demo-client run build:*)",
+      "Bash(lsof:*)",
+      "Bash(pnpm --filter @eliza/demo-client tsc:*)",
+      "Bash(apps/demo-client/node_modules/.bin/tsc:*)"
     ]
   }
 }

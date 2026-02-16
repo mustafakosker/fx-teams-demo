@@ -1,29 +1,76 @@
+import { Text, Button, makeStyles, mergeClasses, tokens } from '@fluentui/react-components';
 import { calendarEvents } from '../../../data/mockData';
 import { VideoIcon } from '../../shared/icons';
 import styles from './CalendarPanel.module.css';
 
+const useStyles = makeStyles({
+  today: {
+    color: tokens.colorBrandForeground2,
+  },
+  date: {
+    color: tokens.colorNeutralForeground2,
+  },
+  event: {
+    borderLeftColor: tokens.colorBrandForeground1,
+    ':hover': {
+      backgroundColor: tokens.colorSubtleBackgroundHover,
+    },
+  },
+  startTime: {
+    color: tokens.colorNeutralForeground1,
+  },
+  endTime: {
+    color: tokens.colorNeutralForeground3,
+  },
+  eventTitle: {
+    color: tokens.colorNeutralForeground1,
+  },
+  organizer: {
+    color: tokens.colorNeutralForeground2,
+  },
+});
+
 export default function CalendarPanel() {
+  const fluentStyles = useStyles();
+
   return (
     <div className={styles.panel}>
       <div className={styles.dateHeader}>
-        <span className={styles.today}>Today</span>
-        <span className={styles.date}>February 13, 2026</span>
+        <Text className={mergeClasses(styles.today, fluentStyles.today)} weight="semibold">
+          Today
+        </Text>
+        <Text className={mergeClasses(styles.date, fluentStyles.date)} size={200}>
+          February 13, 2026
+        </Text>
       </div>
       <div className={styles.events}>
         {calendarEvents.map(event => (
-          <div key={event.id} className={styles.event}>
+          <div key={event.id} className={mergeClasses(styles.event, fluentStyles.event)}>
             <div className={styles.timeCol}>
-              <span className={styles.startTime}>{event.startTime}</span>
-              <span className={styles.endTime}>{event.endTime}</span>
+              <Text className={mergeClasses(styles.startTime, fluentStyles.startTime)} weight="semibold" size={200}>
+                {event.startTime}
+              </Text>
+              <Text className={mergeClasses(styles.endTime, fluentStyles.endTime)} size={100}>
+                {event.endTime}
+              </Text>
             </div>
             <div className={styles.details}>
-              <span className={styles.eventTitle}>{event.title}</span>
-              <span className={styles.organizer}>{event.organizer.name}</span>
+              <Text
+                className={mergeClasses(styles.eventTitle, fluentStyles.eventTitle)}
+                weight="semibold"
+                truncate
+                wrap={false}
+                size={200}
+              >
+                {event.title}
+              </Text>
+              <Text className={mergeClasses(styles.organizer, fluentStyles.organizer)} size={200}>
+                {event.organizer.name}
+              </Text>
               {event.isOnline && (
-                <button className={styles.joinBtn}>
-                  <VideoIcon size={14} />
-                  <span>Join</span>
-                </button>
+                <Button appearance="primary" size="small" icon={<VideoIcon size={14} />} className={styles.joinBtn}>
+                  Join
+                </Button>
               )}
             </div>
           </div>

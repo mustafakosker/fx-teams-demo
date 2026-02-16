@@ -2,6 +2,6 @@
   grid-area: main;
   display: flex;
   flex-direction: column;
-  background-color: var(--teams-content-bg);
+  background-color: transparent;
   overflow: hidden;
 }

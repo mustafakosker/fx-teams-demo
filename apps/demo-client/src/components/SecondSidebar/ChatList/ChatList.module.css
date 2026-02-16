@@ -13,13 +13,8 @@
   border-left: 3px solid transparent;
 }
 
-.item:hover {
-  background-color: var(--teams-sidebar-item-hover);
-}
-
 .selected {
-  background-color: var(--teams-sidebar-item-active);
-  border-left-color: var(--teams-brand-primary);
+  border-left-color: transparent;
 }
 
 .textBlock {
@@ -40,7 +35,6 @@
 .name {
   font-size: 14px;
   font-weight: 400;
-  color: var(--teams-text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -52,7 +46,6 @@
 
 .time {
   font-size: 11px;
-  color: var(--teams-text-tertiary);
   flex-shrink: 0;
 }
 
@@ -65,12 +58,7 @@
 
 .preview {
   font-size: 12px;
-  color: var(--teams-text-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.unread .preview {
-  color: var(--teams-text-primary);
 }

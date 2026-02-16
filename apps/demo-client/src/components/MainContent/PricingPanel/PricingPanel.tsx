@@ -1,8 +1,45 @@
 import type { FxRollAlert, FxSwapPrice } from '../../../types';
+import {
+  Card,
+  Button,
+  Text,
+  makeStyles,
+  tokens,
+  mergeClasses,
+} from '@fluentui/react-components';
 import { useFxRoll } from '../../../context/FxRollContext';
 import { formatRate, formatSwapPoints } from '../../../data/fxMockData';
 import CountdownTimer from '../CountdownTimer/CountdownTimer';
 import styles from './PricingPanel.module.css';
+
+const useFluentStyles = makeStyles({
+  card: {
+    borderLeftWidth: '4px',
+    borderLeftStyle: 'solid',
+    borderLeftColor: tokens.colorPaletteTealForeground2,
+  },
+  priceLabel: {
+    color: tokens.colorNeutralForeground3,
+    textTransform: 'uppercase',
+    letterSpacing: '0.5px',
+  },
+  priceValue: {
+    color: tokens.colorNeutralForeground1,
+    fontVariantNumeric: 'tabular-nums',
+  },
+  swapPointsValue: {
+    color: tokens.colorPaletteTealForeground2,
+    fontVariantNumeric: 'tabular-nums',
+  },
+  acceptBtn: {
+    backgroundColor: tokens.colorPaletteGreenForeground1,
+    color: tokens.colorNeutralForegroundOnBrand,
+    ':hover': {
+      backgroundColor: tokens.colorPaletteGreenForeground1,
+      opacity: 0.9,
+    },
+  },
+});
 
 interface PricingPanelProps {
   price: FxSwapPrice;
@@ -11,48 +48,56 @@ interface PricingPanelProps {
 
 export default function PricingPanel({ price, alert }: PricingPanelProps) {
   const { dispatch, acceptPrice, rejectPrice } = useFxRoll();
+  const fluentStyles = useFluentStyles();
 
   const handleExpire = () => {
     dispatch({ type: 'PRICE_EXPIRED', alertId: alert.id });
   };
 
   return (
-    <div className={styles.panel}>
-      <h3 className={styles.title}>FX Swap Pricing</h3>
+    <Card className={mergeClasses(styles.panel, fluentStyles.card)}>
+      <Text size={400} weight="bold">FX Swap Pricing</Text>
 
       <CountdownTimer validUntil={price.validUntil} onExpire={handleExpire} />
 
       <div className={styles.priceGrid}>
         <div className={styles.priceRow}>
-          <span className={styles.priceLabel}>Near Leg Rate</span>
-          <span className={styles.priceValue}>{formatRate(price.nearLegRate, alert.currencyPair)}</span>
+          <Text size={200} weight="semibold" className={fluentStyles.priceLabel}>Near Leg Rate</Text>
+          <Text size={400} weight="semibold" className={fluentStyles.priceValue}>{formatRate(price.nearLegRate, alert.currencyPair)}</Text>
         </div>
         <div className={styles.priceRow}>
-          <span className={styles.priceLabel}>Far Leg Rate</span>
-          <span className={styles.priceValue}>{formatRate(price.farLegRate, alert.currencyPair)}</span>
+          <Text size={200} weight="semibold" className={fluentStyles.priceLabel}>Far Leg Rate</Text>
+          <Text size={400} weight="semibold" className={fluentStyles.priceValue}>{formatRate(price.farLegRate, alert.currencyPair)}</Text>
         </div>
-        <div className={`${styles.priceRow} ${styles.highlight}`}>
-          <span className={styles.priceLabel}>Swap Points</span>
-          <span className={styles.swapPointsValue}>{formatSwapPoints(price.swapPoints)}</span>
-        </div>
-        <div className={styles.priceRow}>
-          <span className={styles.priceLabel}>All-in Rate</span>
-          <span className={styles.priceValue}>{formatRate(price.allInRate, alert.currencyPair)}</span>
+        <div className={mergeClasses(styles.priceRow, styles.highlight)}>
+          <Text size={200} weight="semibold" className={fluentStyles.priceLabel}>Swap Points</Text>
+          <Text size={400} weight="bold" className={fluentStyles.swapPointsValue}>{formatSwapPoints(price.swapPoints)}</Text>
         </div>
         <div className={styles.priceRow}>
-          <span className={styles.priceLabel}>Bid/Offer Spread</span>
-          <span className={styles.priceValue}>{price.bidOfferSpread.toFixed(1)} pips</span>
+          <Text size={200} weight="semibold" className={fluentStyles.priceLabel}>All-in Rate</Text>
+          <Text size={400} weight="semibold" className={fluentStyles.priceValue}>{formatRate(price.allInRate, alert.currencyPair)}</Text>
+        </div>
+        <div className={styles.priceRow}>
+          <Text size={200} weight="semibold" className={fluentStyles.priceLabel}>Bid/Offer Spread</Text>
+          <Text size={400} weight="semibold" className={fluentStyles.priceValue}>{price.bidOfferSpread.toFixed(1)} pips</Text>
         </div>
       </div>
 
       <div className={styles.actions}>
-        <button className={styles.acceptBtn} onClick={() => acceptPrice(alert.id)}>
+        <Button
+          appearance="primary"
+          className={fluentStyles.acceptBtn}
+          onClick={() => acceptPrice(alert.id)}
+        >
           Accept
-        </button>
-        <button className={styles.rejectBtn} onClick={() => rejectPrice(alert.id)}>
+        </Button>
+        <Button
+          appearance="outline"
+          onClick={() => rejectPrice(alert.id)}
+        >
           Reject
-        </button>
+        </Button>
       </div>
-    </div>
+    </Card>
   );
 }

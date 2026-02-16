@@ -1,14 +1,61 @@
 import { useState, useEffect } from 'react';
+import type { SliderOnChangeData } from '@fluentui/react-components';
+import { Button, Slider, Label, Text, makeStyles, tokens, mergeClasses } from '@fluentui/react-components';
 import { useFxRoll } from '../../context/FxRollContext';
 import { useTheme } from '../../context/ThemeContext';
 import { SettingsIcon, CloseIcon } from '../shared/icons';
 import styles from './DemoControls.module.css';
+
+const useStyles = makeStyles({
+  trigger: {
+    backgroundColor: tokens.colorNeutralBackground3,
+    borderTopColor: tokens.colorNeutralStroke1,
+    borderRightColor: tokens.colorNeutralStroke1,
+    borderBottomColor: tokens.colorNeutralStroke1,
+    borderLeftColor: tokens.colorNeutralStroke1,
+    borderTopWidth: '1px',
+    borderRightWidth: '1px',
+    borderBottomWidth: '1px',
+    borderLeftWidth: '1px',
+    borderTopStyle: 'solid',
+    borderRightStyle: 'solid',
+    borderBottomStyle: 'solid',
+    borderLeftStyle: 'solid',
+    color: tokens.colorNeutralForeground2,
+    boxShadow: tokens.shadow8,
+    ':hover': {
+      backgroundColor: tokens.colorNeutralBackground1Hover,
+      color: tokens.colorNeutralForeground1,
+    },
+  },
+  panel: {
+    backgroundColor: tokens.colorNeutralBackground1,
+    borderTopColor: tokens.colorNeutralStroke1,
+    borderRightColor: tokens.colorNeutralStroke1,
+    borderBottomColor: tokens.colorNeutralStroke1,
+    borderLeftColor: tokens.colorNeutralStroke1,
+    boxShadow: tokens.shadow16,
+  },
+  panelTitle: {
+    color: tokens.colorNeutralForeground1,
+  },
+  hint: {
+    color: tokens.colorNeutralForeground3,
+  },
+  rangeValue: {
+    color: tokens.colorNeutralForeground1,
+  },
+  slider: {
+    flexGrow: 1,
+  },
+});
 
 export default function DemoControls() {
   const [isOpen, setIsOpen] = useState(false);
   const { state, dispatch, triggerAlert } = useFxRoll();
   const { theme, toggleTheme } = useTheme();
   const { demoSettings } = state;
+  const fluentStyles = useStyles();
 
   // Keyboard shortcut: Ctrl+Shift+D
   useEffect(() => {
@@ -26,7 +73,7 @@ export default function DemoControls() {
     <>
       {/* Floating trigger button */}
       <button
-        className={styles.trigger}
+        className={mergeClasses(styles.trigger, fluentStyles.trigger)}
         onClick={() => setIsOpen(prev => !prev)}
         title="Demo Controls (Ctrl+Shift+D)"
       >
@@ -35,24 +82,29 @@ export default function DemoControls() {
 
       {/* Panel */}
       {isOpen && (
-        <div className={styles.panel}>
+        <div className={mergeClasses(styles.panel, fluentStyles.panel)}>
           <div className={styles.panelHeader}>
-            <h3 className={styles.panelTitle}>Demo Controls</h3>
-            <button className={styles.closeBtn} onClick={() => setIsOpen(false)}>
-              <CloseIcon size={14} />
-            </button>
+            <Text className={fluentStyles.panelTitle} weight="bold" size={400}>
+              Demo Controls
+            </Text>
+            <Button
+              appearance="subtle"
+              size="small"
+              icon={<CloseIcon size={14} />}
+              onClick={() => setIsOpen(false)}
+            />
           </div>
 
           <div className={styles.field}>
-            <label className={styles.label}>Alert Frequency (min)</label>
+            <Label size="small" weight="semibold">Alert Frequency (min)</Label>
             <div className={styles.rangeRow}>
-              <input
-                type="range"
+              <Slider
+                className={fluentStyles.slider}
                 min={5}
                 max={120}
                 value={demoSettings.alertFrequencyMin}
-                onChange={e => {
-                  const val = Number(e.target.value);
+                onChange={(_ev: React.ChangeEvent<HTMLInputElement>, data: SliderOnChangeData) => {
+                  const val = data.value;
                   dispatch({
                     type: 'UPDATE_DEMO_SETTINGS',
                     settings: {
@@ -61,22 +113,23 @@ export default function DemoControls() {
                     },
                   });
                 }}
-                className={styles.range}
               />
-              <span className={styles.rangeValue}>{demoSettings.alertFrequencyMin}s</span>
+              <Text className={mergeClasses(styles.rangeValue, fluentStyles.rangeValue)} weight="semibold" size={200}>
+                {demoSettings.alertFrequencyMin}s
+              </Text>
             </div>
           </div>
 
           <div className={styles.field}>
-            <label className={styles.label}>Alert Frequency (max)</label>
+            <Label size="small" weight="semibold">Alert Frequency (max)</Label>
             <div className={styles.rangeRow}>
-              <input
-                type="range"
+              <Slider
+                className={fluentStyles.slider}
                 min={10}
                 max={180}
                 value={demoSettings.alertFrequencyMax}
-                onChange={e => {
-                  const val = Number(e.target.value);
+                onChange={(_ev: React.ChangeEvent<HTMLInputElement>, data: SliderOnChangeData) => {
+                  const val = data.value;
                   dispatch({
                     type: 'UPDATE_DEMO_SETTINGS',
                     settings: {
@@ -85,39 +138,40 @@ export default function DemoControls() {
                     },
                   });
                 }}
-                className={styles.range}
               />
-              <span className={styles.rangeValue}>{demoSettings.alertFrequencyMax}s</span>
+              <Text className={mergeClasses(styles.rangeValue, fluentStyles.rangeValue)} weight="semibold" size={200}>
+                {demoSettings.alertFrequencyMax}s
+              </Text>
             </div>
           </div>
 
           <div className={styles.buttonGroup}>
-            <button
-              className={`${styles.btn} ${demoSettings.isRunning ? styles.btnDanger : styles.btnPrimary}`}
+            <Button
+              appearance={demoSettings.isRunning ? 'outline' : 'primary'}
               onClick={() => dispatch({
                 type: 'UPDATE_DEMO_SETTINGS',
                 settings: { isRunning: !demoSettings.isRunning },
               })}
             >
               {demoSettings.isRunning ? 'Pause Auto-Generate' : 'Resume Auto-Generate'}
-            </button>
+            </Button>
 
-            <button className={`${styles.btn} ${styles.btnAccent}`} onClick={triggerAlert}>
+            <Button appearance="primary" onClick={triggerAlert}>
               Trigger Alert Now
-            </button>
+            </Button>
 
-            <button className={`${styles.btn} ${styles.btnOutline}`} onClick={() => dispatch({ type: 'RESET_STATE' })}>
+            <Button appearance="outline" onClick={() => dispatch({ type: 'RESET_STATE' })}>
               Reset Demo
-            </button>
+            </Button>
 
-            <button className={`${styles.btn} ${styles.btnOutline}`} onClick={toggleTheme}>
+            <Button appearance="outline" onClick={toggleTheme}>
               Switch to {theme === 'dark' ? 'Light' : 'Dark'} Theme
-            </button>
+            </Button>
           </div>
 
-          <p className={styles.hint}>
+          <Text className={mergeClasses(styles.hint, fluentStyles.hint)} size={100} align="center">
             Alerts: {state.alerts.length} | Keyboard: Ctrl+Shift+D
-          </p>
+          </Text>
         </div>
       )}
     </>

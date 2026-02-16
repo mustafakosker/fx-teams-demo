@@ -2,8 +2,6 @@
   grid-area: sidebar;
   display: flex;
   flex-direction: column;
-  background-color: var(--teams-sidebar-bg);
-  border-right: 1px solid var(--teams-border-subtle);
   overflow: hidden;
 }
 
@@ -13,12 +11,6 @@
   justify-content: space-between;
   padding: 16px 16px 8px;
   flex-shrink: 0;
-}
-
-.title {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--teams-text-primary);
 }
 
 .content {

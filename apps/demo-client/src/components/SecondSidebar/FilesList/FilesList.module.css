@@ -12,10 +12,6 @@
   transition: background-color 0.15s ease;
 }
 
-.item:hover {
-  background-color: var(--teams-sidebar-item-hover);
-}
-
 .fileIcon {
   display: flex;
   align-items: center;
@@ -37,7 +33,6 @@
 .name {
   font-size: 13px;
   font-weight: 600;
-  color: var(--teams-text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -48,22 +43,14 @@
   align-items: center;
   gap: 4px;
   font-size: 12px;
-  color: var(--teams-text-secondary);
 }
 
-.dot {
-  color: var(--teams-text-tertiary);
-}
+.dot {}
 
-.modifiedBy {
-  color: var(--teams-text-secondary);
-}
+.modifiedBy {}
 
-.time {
-  color: var(--teams-text-tertiary);
-}
+.time {}
 
 .location {
   font-size: 11px;
-  color: var(--teams-text-tertiary);
 }

@@ -1,46 +1,75 @@
 import { useState } from 'react';
+import type { TextareaOnChangeData } from '@fluentui/react-components';
 import {
   BoldIcon, ItalicIcon, UnderlineIcon, ListIcon,
   LinkIcon, CodeIcon, EmojiIcon, AttachIcon, SendIcon
 } from '../../shared/icons';
+import { Toolbar, ToolbarButton, ToolbarDivider, Button, Textarea, makeStyles, tokens, mergeClasses } from '@fluentui/react-components';
 import styles from './ComposeBox.module.css';
+
+const useStyles = makeStyles({
+  compose: {
+    borderTopColor: tokens.colorNeutralStroke1,
+    borderRightColor: tokens.colorNeutralStroke1,
+    borderBottomColor: tokens.colorNeutralStroke1,
+    borderLeftColor: tokens.colorNeutralStroke1,
+    backgroundColor: tokens.colorNeutralBackground3,
+    ':focus-within': {
+      borderTopColor: tokens.colorBrandStroke1,
+      borderRightColor: tokens.colorBrandStroke1,
+      borderBottomColor: tokens.colorBrandStroke1,
+      borderLeftColor: tokens.colorBrandStroke1,
+    },
+  },
+  gifLabel: {
+    fontSize: '11px',
+    fontWeight: 700,
+  },
+});
 
 export default function ComposeBox() {
   const [text, setText] = useState('');
+  const fluentStyles = useStyles();
+
+  const handleTextChange = (_ev: React.ChangeEvent<HTMLTextAreaElement>, data: TextareaOnChangeData) => {
+    setText(data.value);
+  };
 
   return (
-    <div className={styles.compose}>
+    <div className={mergeClasses(styles.compose, fluentStyles.compose)}>
       <div className={styles.toolbar}>
-        <button className={styles.toolBtn} title="Bold"><BoldIcon size={16} /></button>
-        <button className={styles.toolBtn} title="Italic"><ItalicIcon size={16} /></button>
-        <button className={styles.toolBtn} title="Underline"><UnderlineIcon size={16} /></button>
-        <span className={styles.divider} />
-        <button className={styles.toolBtn} title="Bullet list"><ListIcon size={16} /></button>
-        <button className={styles.toolBtn} title="Link"><LinkIcon size={16} /></button>
-        <button className={styles.toolBtn} title="Code snippet"><CodeIcon size={16} /></button>
+        <Toolbar size="small">
+          <ToolbarButton icon={<BoldIcon size={16} />} />
+          <ToolbarButton icon={<ItalicIcon size={16} />} />
+          <ToolbarButton icon={<UnderlineIcon size={16} />} />
+          <ToolbarDivider />
+          <ToolbarButton icon={<ListIcon size={16} />} />
+          <ToolbarButton icon={<LinkIcon size={16} />} />
+          <ToolbarButton icon={<CodeIcon size={16} />} />
+        </Toolbar>
       </div>
-      <textarea
-        className={styles.input}
+      <Textarea
+        appearance="filled-darker"
+        resize="none"
         placeholder="Type a new message"
         value={text}
-        onChange={e => setText(e.target.value)}
+        onChange={handleTextChange}
         rows={3}
+        className={styles.input}
       />
       <div className={styles.bottomBar}>
         <div className={styles.attachActions}>
-          <button className={styles.toolBtn} title="Emoji"><EmojiIcon size={18} /></button>
-          <button className={styles.toolBtn} title="GIF">
-            <span className={styles.gifLabel}>GIF</span>
-          </button>
-          <button className={styles.toolBtn} title="Attach"><AttachIcon size={18} /></button>
+          <Toolbar size="small">
+            <ToolbarButton icon={<EmojiIcon size={18} />} />
+            <ToolbarButton icon={<span className={fluentStyles.gifLabel}>GIF</span>} />
+            <ToolbarButton icon={<AttachIcon size={18} />} />
+          </Toolbar>
         </div>
-        <button
-          className={`${styles.sendBtn} ${text.trim() ? styles.sendActive : ''}`}
-          title="Send"
+        <Button
+          appearance="primary"
+          icon={<SendIcon size={16} />}
           disabled={!text.trim()}
-        >
-          <SendIcon size={18} />
-        </button>
+        />
       </div>
     </div>
   );

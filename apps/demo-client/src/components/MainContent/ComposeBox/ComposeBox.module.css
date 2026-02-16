@@ -2,62 +2,18 @@
   display: flex;
   flex-direction: column;
   margin: 0 20px 16px;
-  border: 1px solid var(--teams-border);
+  border: 1px solid;
   border-radius: 6px;
-  background-color: var(--teams-compose-bg);
   transition: border-color 0.15s ease;
   flex-shrink: 0;
 }
 
-.compose:focus-within {
-  border-color: var(--teams-brand-primary);
-}
-
 .toolbar {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 6px 8px;
-  border-bottom: 1px solid var(--teams-border-subtle);
-}
-
-.toolBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 4px;
-  color: var(--teams-text-secondary);
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.toolBtn:hover {
-  background-color: var(--teams-sidebar-item-hover);
-  color: var(--teams-text-primary);
-}
-
-.divider {
-  width: 1px;
-  height: 16px;
-  background-color: var(--teams-border);
-  margin: 0 4px;
+  padding: 2px 4px;
 }
 
 .input {
   flex: 1;
-  padding: 8px 12px;
-  background: none;
-  border: none;
-  outline: none;
-  color: var(--teams-text-primary);
-  font-size: 14px;
-  line-height: 1.5;
-  resize: none;
-}
-
-.input::placeholder {
-  color: var(--teams-text-tertiary);
 }
 
 .bottomBar {
@@ -70,33 +26,4 @@
 .attachActions {
   display: flex;
   align-items: center;
-  gap: 2px;
-}
-
-.gifLabel {
-  font-size: 11px;
-  font-weight: 700;
-  color: inherit;
-}
-
-.sendBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 4px;
-  color: var(--teams-text-tertiary);
-  transition: background-color 0.15s ease, color 0.15s ease;
-  cursor: not-allowed;
-}
-
-.sendActive {
-  color: var(--teams-brand-primary);
-  cursor: pointer;
-}
-
-.sendActive:hover {
-  background-color: var(--teams-brand-primary);
-  color: white;
 }

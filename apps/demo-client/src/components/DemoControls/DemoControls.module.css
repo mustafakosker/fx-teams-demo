@@ -6,19 +6,11 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--teams-sidebar-bg);
-  border: 1px solid var(--teams-border);
-  color: var(--teams-text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px var(--fx-toast-shadow);
+  /* box-shadow set via makeStyles */
   transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.trigger:hover {
-  background: var(--teams-sidebar-item-hover);
-  color: var(--teams-text-primary);
 }
 
 .panel {
@@ -27,11 +19,10 @@
   left: 20px;
   z-index: 9998;
   width: 320px;
-  background: var(--teams-sidebar-bg);
-  border: 1px solid var(--teams-border);
+  border: 1px solid;
   border-radius: 8px;
+  /* box-shadow set via makeStyles */
   padding: 16px;
-  box-shadow: 0 8px 32px var(--fx-toast-shadow);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -44,38 +35,10 @@
   justify-content: space-between;
 }
 
-.panelTitle {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--teams-text-primary);
-}
-
-.closeBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 4px;
-  color: var(--teams-text-tertiary);
-  transition: background-color 0.15s ease;
-}
-
-.closeBtn:hover {
-  background: var(--teams-sidebar-item-hover);
-  color: var(--teams-text-primary);
-}
-
 .field {
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--teams-text-secondary);
 }
 
 .rangeRow {
@@ -84,16 +47,7 @@
   gap: 8px;
 }
 
-.range {
-  flex: 1;
-  accent-color: var(--fx-accent);
-  cursor: pointer;
-}
-
 .rangeValue {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--teams-text-primary);
   min-width: 40px;
   text-align: right;
 }
@@ -104,48 +58,7 @@
   gap: 8px;
 }
 
-.btn {
-  padding: 8px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  border-radius: 4px;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
-  text-align: center;
-}
-
-.btn:hover {
-  opacity: 0.9;
-}
-
-.btnPrimary {
-  background: var(--fx-accent);
-  color: white;
-}
-
-.btnDanger {
-  background: var(--fx-sell);
-  color: white;
-}
-
-.btnAccent {
-  background: var(--fx-swap-points);
-  color: white;
-}
-
-.btnOutline {
-  background: transparent;
-  border: 1px solid var(--teams-border);
-  color: var(--teams-text-secondary);
-}
-
-.btnOutline:hover {
-  background: var(--teams-sidebar-item-hover);
-  color: var(--teams-text-primary);
-}
-
 .hint {
-  font-size: 11px;
-  color: var(--teams-text-tertiary);
   text-align: center;
 }
 

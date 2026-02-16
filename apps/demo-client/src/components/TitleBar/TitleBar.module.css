@@ -3,8 +3,6 @@
   display: flex;
   align-items: center;
   padding: 0 12px;
-  background-color: var(--teams-titlebar-bg);
-  border-bottom: 1px solid var(--teams-border-subtle);
   gap: 8px;
   user-select: none;
 }
@@ -14,22 +12,6 @@
   align-items: center;
   gap: 2px;
   min-width: 68px;
-}
-
-.navBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 4px;
-  color: var(--teams-text-tertiary);
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.navBtn:hover {
-  background-color: var(--teams-sidebar-item-hover);
-  color: var(--teams-text-secondary);
 }
 
 .center {
@@ -42,22 +24,6 @@
   display: flex;
   align-items: center;
   gap: 4px;
-}
-
-.iconBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 4px;
-  color: var(--teams-text-secondary);
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.iconBtn:hover {
-  background-color: var(--teams-sidebar-item-hover);
-  color: var(--teams-text-primary);
 }
 
 .userAvatar {

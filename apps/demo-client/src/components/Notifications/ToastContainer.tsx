@@ -1,4 +1,3 @@
-import { createPortal } from 'react-dom';
 import { useFxRoll } from '../../context/FxRollContext';
 import Toast from './Toast';
 import styles from './ToastContainer.module.css';
@@ -16,7 +15,7 @@ export default function ToastContainer({ onAlertClick }: ToastContainerProps) {
 
   if (visible.length === 0) return null;
 
-  return createPortal(
+  return (
     <div className={styles.container}>
       {visible.map(n => (
         <Toast
@@ -29,7 +28,6 @@ export default function ToastContainer({ onAlertClick }: ToastContainerProps) {
           }}
         />
       ))}
-    </div>,
-    document.body,
+    </div>
   );
 }

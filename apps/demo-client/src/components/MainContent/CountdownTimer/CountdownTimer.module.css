@@ -3,26 +3,3 @@
   flex-direction: column;
   gap: 6px;
 }
-
-.barTrack {
-  width: 100%;
-  height: 4px;
-  background: var(--teams-border);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.barFill {
-  height: 100%;
-  border-radius: 2px;
-  transition: width 0.1s linear;
-}
-
-.ok { background-color: var(--fx-countdown-ok); color: var(--fx-countdown-ok); }
-.warn { background-color: var(--fx-countdown-warn); color: var(--fx-countdown-warn); }
-.danger { background-color: var(--fx-countdown-danger); color: var(--fx-countdown-danger); }
-
-.label {
-  font-size: 12px;
-  font-weight: 600;
-}

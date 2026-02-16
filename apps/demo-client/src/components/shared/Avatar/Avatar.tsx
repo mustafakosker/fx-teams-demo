@@ -1,5 +1,6 @@
+import { Avatar as FluentAvatar } from '@fluentui/react-components';
+import type { PresenceBadgeStatus } from '@fluentui/react-components';
 import type { Status } from '../../../types';
-import styles from './Avatar.module.css';
 
 interface AvatarProps {
   name: string;
@@ -8,34 +9,23 @@ interface AvatarProps {
   color?: string;
 }
 
-const sizeMap = { small: 28, medium: 36, large: 40 };
+const fluentSizeMap: Record<string, 28 | 36 | 40> = { small: 28, medium: 36, large: 40 };
 
-function getInitials(name: string): string {
-  const parts = name.split(' ');
-  if (parts.length >= 2) return parts[0][0] + parts[1][0];
-  return name[0] ?? '';
-}
+const statusMap: Record<string, PresenceBadgeStatus> = {
+  available: 'available',
+  away: 'away',
+  busy: 'busy',
+  dnd: 'do-not-disturb',
+  offline: 'offline',
+};
 
-function getColor(name: string): string {
-  const colors = ['#6264A7', '#E74856', '#0078D4', '#00B294', '#8764B8', '#CA5010', '#038387'];
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
-  return colors[Math.abs(hash) % colors.length];
-}
-
-export default function Avatar({ name, size = 'medium', status, color }: AvatarProps) {
-  const px = sizeMap[size];
-  const bg = color ?? getColor(name);
-  const fontSize = size === 'small' ? 11 : size === 'medium' ? 13 : 14;
-
+export default function Avatar({ name, size = 'medium', status }: AvatarProps) {
   return (
-    <div className={styles.avatar} style={{ width: px, height: px, minWidth: px }}>
-      <div className={styles.circle} style={{ backgroundColor: bg, fontSize }}>
-        {getInitials(name)}
-      </div>
-      {status && (
-        <span className={`${styles.presence} ${styles[status]}`} />
-      )}
-    </div>
+    <FluentAvatar
+      name={name}
+      size={fluentSizeMap[size]}
+      color="colorful"
+      badge={status ? { status: statusMap[status] ?? 'offline' } : undefined}
+    />
   );
 }

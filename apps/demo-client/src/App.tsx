@@ -20,16 +20,20 @@ function AppShell() {
     dispatch({ type: 'SELECT_ALERT', alertId });
   };
 
+  const hideSidebar = activeView === 'fxroll';
+
   return (
     <>
-      <div className={styles.shell}>
+      <div className={hideSidebar ? `${styles.shell} ${styles.noSidebar}` : styles.shell}>
         <TitleBar />
         <AppRail activeView={activeView} onViewChange={setActiveView} />
-        <SecondSidebar
-          activeView={activeView}
-          selectedChatId={selectedChatId}
-          onSelectChat={setSelectedChatId}
-        />
+        {!hideSidebar && (
+          <SecondSidebar
+            activeView={activeView}
+            selectedChatId={selectedChatId}
+            onSelectChat={setSelectedChatId}
+          />
+        )}
         <MainContent activeView={activeView} selectedChatId={selectedChatId} />
       </div>
       <ToastContainer onAlertClick={handleAlertClick} />

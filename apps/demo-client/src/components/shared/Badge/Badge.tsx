@@ -1,4 +1,4 @@
-import styles from './Badge.module.css';
+import { CounterBadge } from '@fluentui/react-components';
 
 interface BadgeProps {
   count: number;
@@ -6,9 +6,5 @@ interface BadgeProps {
 
 export default function Badge({ count }: BadgeProps) {
   if (count <= 0) return null;
-  return (
-    <span className={styles.badge}>
-      {count > 99 ? '99+' : count}
-    </span>
-  );
+  return <CounterBadge count={count} appearance="filled" color="danger" size="small" overflowCount={99} />;
 }

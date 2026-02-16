@@ -1,5 +1,5 @@
-import { SearchIcon } from '../icons';
-import styles from './SearchBox.module.css';
+import { Input } from '@fluentui/react-components';
+import { SearchRegular } from '@fluentui/react-icons';
 
 interface SearchBoxProps {
   placeholder?: string;
@@ -8,9 +8,12 @@ interface SearchBoxProps {
 
 export default function SearchBox({ placeholder = 'Search', compact }: SearchBoxProps) {
   return (
-    <div className={`${styles.searchBox} ${compact ? styles.compact : ''}`}>
-      <SearchIcon size={14} className={styles.icon} />
-      <input type="text" placeholder={placeholder} className={styles.input} />
-    </div>
+    <Input
+      contentBefore={<SearchRegular fontSize={16} />}
+      placeholder={placeholder}
+      size={compact ? 'small' : 'medium'}
+      appearance="filled-darker"
+      style={{ width: '100%' }}
+    />
   );
 }

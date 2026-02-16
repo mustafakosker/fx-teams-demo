@@ -2,7 +2,6 @@
   grid-area: main;
   display: flex;
   flex-direction: column;
-  background-color: var(--teams-content-bg);
   overflow: hidden;
 }
 
@@ -13,7 +12,7 @@
   padding: 0 24px;
   height: 56px;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--teams-border-subtle);
+  border-bottom: 1px solid var(--colorNeutralStroke2);
 }
 
 .headerLeft {
@@ -23,35 +22,17 @@
 }
 
 .headerIcon {
-  color: var(--fx-accent);
   display: flex;
 }
 
 .headerTitle {
   font-size: 16px;
   font-weight: 600;
-  color: var(--teams-text-primary);
 }
 
 .headerTime {
   font-size: 12px;
-  color: var(--teams-text-tertiary);
 }
-
-.statusBadge {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 12px;
-  letter-spacing: 0.5px;
-}
-
-.status_new { background: var(--fx-accent-light); color: var(--fx-accent); }
-.status_viewed { background: var(--teams-sidebar-item-hover); color: var(--teams-text-secondary); }
-.status_priced { background: rgba(0, 178, 148, 0.15); color: var(--fx-swap-points); }
-.status_accepted { background: rgba(76, 175, 80, 0.15); color: var(--fx-buy); }
-.status_rejected { background: rgba(231, 72, 86, 0.15); color: var(--fx-sell); }
-.status_expired { background: var(--teams-sidebar-item-hover); color: var(--teams-text-tertiary); }
 
 .content {
   flex: 1;
@@ -64,10 +45,6 @@
 
 /* Alert Card */
 .card {
-  background: var(--fx-card-bg);
-  border: 1px solid var(--fx-card-border);
-  border-left: 4px solid var(--fx-accent);
-  border-radius: 8px;
   padding: 20px 24px;
   animation: fadeIn 0.3s ease;
 }
@@ -78,18 +55,10 @@
   gap: 12px;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--teams-border-subtle);
-}
-
-.cardTitle {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--teams-text-primary);
+  border-bottom: 1px solid var(--colorNeutralStroke2);
 }
 
 .cardSubtitle {
-  font-size: 13px;
-  color: var(--teams-text-tertiary);
   font-weight: 500;
 }
 
@@ -106,26 +75,9 @@
   align-items: baseline;
 }
 
-.fieldLabel {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--teams-text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.fieldValue {
-  font-size: 14px;
-  color: var(--teams-text-primary);
-  font-weight: 500;
-}
-
-.buy { color: var(--fx-buy); font-weight: 600; }
-.sell { color: var(--fx-sell); font-weight: 600; }
-
 .divider {
   height: 1px;
-  background: var(--teams-border-subtle);
+  background: var(--colorNeutralStroke2);
   margin: 4px 0;
 }
 
@@ -141,60 +93,18 @@
   gap: 12px;
 }
 
-.requestBtn {
-  padding: 10px 32px;
-  background: var(--fx-accent);
-  color: white;
-  font-size: 14px;
-  font-weight: 600;
-  border-radius: 6px;
-  transition: background-color 0.15s ease;
-}
-
-.requestBtn:hover {
-  background: var(--fx-accent-hover);
-}
-
-.rejectedMsg {
-  font-size: 13px;
-  color: var(--teams-text-secondary);
-  padding: 8px 12px;
-  background: var(--teams-sidebar-item-hover);
-  border-radius: 4px;
-}
-
 .loading {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 20px;
-  color: var(--fx-accent);
   font-size: 14px;
   font-weight: 500;
 }
 
-.completedBanner {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 20px;
-  background: rgba(76, 175, 80, 0.1);
-  border: 1px solid rgba(76, 175, 80, 0.25);
-  border-radius: 8px;
-  color: var(--fx-buy);
-}
-
-.completedTitle {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--fx-buy);
-  margin-bottom: 2px;
-}
-
-.completedSub {
-  font-size: 13px;
-  color: var(--teams-text-secondary);
-  font-weight: 400;
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 768px) {

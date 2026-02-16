@@ -1,0 +1,260 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  border-radius: 12px;
+  width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: scaleIn 0.2s ease;
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 0;
+}
+
+.modalTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.modalBody {
+  padding: 20px 24px 24px;
+}
+
+/* Loading step */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 0;
+}
+
+.loadingText {
+  font-size: 14px;
+}
+
+/* Pricing step */
+.instrumentRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.instrumentLabel {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.instrumentClose {
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.clientRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.clientInfo {
+  font-size: 12px;
+}
+
+.editLink {
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.priceRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.priceLabel {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.priceBox {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.priceBoxInactive {
+  border: 2px solid transparent;
+}
+
+.priceBoxActive {
+  border: 2px solid;
+}
+
+.priceDirection {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.priceDirectionSell {}
+.priceDirectionBuy {}
+
+.priceValue {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.swapPoints {
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.swapPointsValue {
+  font-weight: 600;
+}
+
+.amountRow {
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.amountValue {
+  font-weight: 600;
+}
+
+.summaryText {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+.settlesText {
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.timerText {
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.timerValue {
+  font-weight: 700;
+}
+
+.timerExpired {
+  font-weight: 700;
+}
+
+.modalActions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.rejectBtn {
+  padding: 10px 24px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.acceptBtn {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.refreshBtn {
+  padding: 10px 24px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.15s ease;
+}
+
+/* Complete step */
+.completeContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 0;
+}
+
+.completeIcon {
+  margin-bottom: 16px;
+}
+
+.completeTitle {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.completeDesc {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+.completeEmail {
+  font-size: 13px;
+  line-height: 1.5;
+}

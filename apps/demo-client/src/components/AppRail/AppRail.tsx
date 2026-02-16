@@ -1,6 +1,7 @@
 import type { ViewType } from '../../types';
 import { chats } from '../../data/mockData';
 import { useFxRoll } from '../../context/FxRollContext';
+import { makeStyles, tokens, mergeClasses } from '@fluentui/react-components';
 import RailItem from './RailItem';
 import {
   ActivityIcon, ChatIcon, TeamsIcon,
@@ -16,11 +17,21 @@ interface AppRailProps {
 
 const totalUnread = chats.reduce((sum, c) => sum + c.unreadCount, 0);
 
+const useStyles = makeStyles({
+  rail: {
+    backgroundColor: tokens.colorNeutralBackground3,
+    borderRightColor: tokens.colorNeutralStroke2,
+    borderRightWidth: '1px',
+    borderRightStyle: 'solid',
+  },
+});
+
 export default function AppRail({ activeView, onViewChange }: AppRailProps) {
   const { state } = useFxRoll();
+  const fluentStyles = useStyles();
 
   return (
-    <nav className={styles.rail}>
+    <nav className={mergeClasses(styles.rail, fluentStyles.rail)}>
       <div className={styles.top}>
         <RailItem icon={<ActivityIcon />} label="Activity" active={activeView === 'activity'} onClick={() => onViewChange('activity')} badgeCount={2} />
         <RailItem icon={<ChatIcon />} label="Chat" active={activeView === 'chat'} onClick={() => onViewChange('chat')} badgeCount={totalUnread} />

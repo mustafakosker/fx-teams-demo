@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { FluentProvider, teamsLightTheme, teamsDarkTheme } from '@fluentui/react-components';
 
 type Theme = 'dark' | 'light';
 
@@ -20,10 +21,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme]);
 
   const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+  const fluentTheme = theme === 'dark' ? teamsDarkTheme : teamsLightTheme;
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
+      <FluentProvider theme={fluentTheme} style={{ height: '100%', width: '100%' }}>
+        {children}
+      </FluentProvider>
     </ThemeContext.Provider>
   );
 }

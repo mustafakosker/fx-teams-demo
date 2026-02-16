@@ -1,14 +1,1 @@
-.badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  border-radius: 8px;
-  background-color: var(--teams-badge-bg);
-  color: white;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
-}
+/* Layout-only styles — colors handled by Fluent UI CounterBadge component */

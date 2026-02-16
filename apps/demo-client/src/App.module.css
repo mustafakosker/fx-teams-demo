@@ -8,8 +8,14 @@
   height: 100vh;
   width: 100vw;
   overflow: hidden;
-  background-color: var(--teams-content-bg);
   transition: background-color 0.2s ease;
+}
+
+.noSidebar {
+  grid-template-columns: 68px 1fr;
+  grid-template-areas:
+    "titlebar titlebar"
+    "rail main";
 }
 
 @media (max-width: 768px) {
