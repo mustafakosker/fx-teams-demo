@@ -81,9 +81,10 @@ export default function ExecutionDashboard() {
     setViewTradeConfirmation(null);
   }, []);
 
-  const getHistoryStatus = (alert: FxRollAlert): 'completed' | 'dismissed' | 'missed' => {
+  const getHistoryStatus = (alert: FxRollAlert): 'completed' | 'rejected' | 'dismissed' | 'missed' => {
     if (alert.status === 'accepted') return 'completed';
-    if (alert.status === 'rejected' || alert.status === 'dismissed') return 'dismissed';
+    if (alert.status === 'rejected') return 'rejected';
+    if (alert.status === 'dismissed') return 'dismissed';
     return 'missed';
   };
 

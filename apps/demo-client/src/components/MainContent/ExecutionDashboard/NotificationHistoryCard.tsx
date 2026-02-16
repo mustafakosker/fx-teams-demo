@@ -30,6 +30,9 @@ const useStyles = makeStyles({
   dotCompleted: {
     backgroundColor: tokens.colorPaletteGreenBackground3,
   },
+  dotRejected: {
+    backgroundColor: tokens.colorPaletteRedBackground3,
+  },
   dotDismissed: {
     backgroundColor: tokens.colorPaletteYellowBackground3,
   },
@@ -63,18 +66,20 @@ function formatDateDisplay(dateStr: string): string {
 
 interface NotificationHistoryCardProps {
   alert: FxRollAlert;
-  status: 'completed' | 'dismissed' | 'missed';
+  status: 'completed' | 'rejected' | 'dismissed' | 'missed';
   onViewTrade: () => void;
 }
 
 const statusLabels: Record<string, string> = {
   completed: 'Trade Completed',
+  rejected: 'Trade Rejected',
   dismissed: 'Dismissed',
   missed: 'Missed',
 };
 
 const titleLabels: Record<string, string> = {
   completed: 'FX Roll Completed',
+  rejected: 'FX Roll Rejected',
   dismissed: 'FX Roll Dismissed',
   missed: 'FX Roll Missed',
 };
@@ -84,12 +89,14 @@ export default function NotificationHistoryCard({ alert, status, onViewTrade }: 
 
   const dotFluentClass: Record<string, string> = {
     completed: f.dotCompleted,
+    rejected: f.dotRejected,
     dismissed: f.dotDismissed,
     missed: f.dotMissed,
   };
 
   const dotCssClass: Record<string, string> = {
     completed: styles.dotCompleted,
+    rejected: styles.dotRejected,
     dismissed: styles.dotDismissed,
     missed: styles.dotMissed,
   };
