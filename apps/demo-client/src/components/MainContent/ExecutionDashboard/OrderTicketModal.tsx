@@ -85,6 +85,18 @@ const useStyles = makeStyles({
   timerExpired: {
     color: tokens.colorPaletteRedForeground1,
   },
+  timerBar: {
+    backgroundColor: tokens.colorNeutralBackground4,
+  },
+  timerBarOk: {
+    backgroundColor: tokens.colorPaletteGreenForeground1,
+  },
+  timerBarWarn: {
+    backgroundColor: tokens.colorPaletteYellowForeground1,
+  },
+  timerBarDanger: {
+    backgroundColor: tokens.colorPaletteRedForeground1,
+  },
   rejectBtn: {
     backgroundColor: tokens.colorNeutralBackground1,
     borderTopColor: tokens.colorPaletteRedBorder2,
@@ -104,14 +116,14 @@ const useStyles = makeStyles({
     },
   },
   refreshBtn: {
-    borderTopColor: tokens.colorBrandBackground,
-    borderRightColor: tokens.colorBrandBackground,
-    borderBottomColor: tokens.colorBrandBackground,
-    borderLeftColor: tokens.colorBrandBackground,
     backgroundColor: tokens.colorNeutralBackground1,
-    color: tokens.colorBrandForeground1,
+    borderTopColor: tokens.colorNeutralStroke1,
+    borderRightColor: tokens.colorNeutralStroke1,
+    borderBottomColor: tokens.colorNeutralStroke1,
+    borderLeftColor: tokens.colorNeutralStroke1,
+    color: tokens.colorNeutralForeground1,
     ':hover': {
-      backgroundColor: tokens.colorBrandBackgroundInvertedHover,
+      backgroundColor: tokens.colorNeutralBackground1Hover,
     },
   },
   completeIcon: {
@@ -229,6 +241,13 @@ export default function OrderTicketModal({ alert, onClose, onComplete }: OrderTi
     };
   }, [step, countdown, alert.currencyPair]);
 
+  const handleRefreshPrice = useCallback(() => {
+    setStep('loading');
+    setCountdown(15);
+    hasRequestedRef.current = false;
+    requestPrice(alert.id);
+  }, [requestPrice, alert.id]);
+
   const handleAccept = useCallback(() => {
     setStep('processing');
     acceptPrice(alert.id);
@@ -238,13 +257,6 @@ export default function OrderTicketModal({ alert, onClose, onComplete }: OrderTi
     rejectPrice(alert.id);
     onClose();
   }, [rejectPrice, alert.id, onClose]);
-
-  const handleRefreshPrice = useCallback(() => {
-    setStep('loading');
-    hasRequestedRef.current = false;
-    requestPrice(alert.id);
-    hasRequestedRef.current = true;
-  }, [requestPrice, alert.id]);
 
   const handleOverlayClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
@@ -319,26 +331,46 @@ export default function OrderTicketModal({ alert, onClose, onComplete }: OrderTi
                 Settles on {formatDateDisplay(alert.farLeg.date)} (T+2)
               </div>
 
-              {countdown > 0 ? (
-                <>
-                  <div className={mergeClasses(styles.timerText, f.timerText)}>
-                    Price valid for: <span className={mergeClasses(styles.timerValue, f.timerValue)}>{countdown}s</span>
-                  </div>
+              <div className={styles.timerContainer}>
+                {countdown > 0 ? (
+                  <>
+                    <div className={mergeClasses(styles.timerText, f.timerText)}>
+                      Price valid for: <span className={mergeClasses(styles.timerValue, f.timerValue)}>{countdown}s</span>
+                    </div>
+                    <div className={mergeClasses(styles.timerBar, f.timerBar)}>
+                      <div
+                        className={mergeClasses(
+                          styles.timerBarFill,
+                          countdown > 10 ? f.timerBarOk : countdown > 5 ? f.timerBarWarn : f.timerBarDanger,
+                        )}
+                        style={{ width: `${(countdown / 15) * 100}%` }}
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className={mergeClasses(styles.timerText, f.timerExpired)}>
+                      Price expired
+                    </div>
+                    <div className={mergeClasses(styles.timerBar, f.timerBar)}>
+                      <div
+                        className={mergeClasses(styles.timerBarFill, f.timerBarDanger)}
+                        style={{ width: '0%' }}
+                      />
+                    </div>
+                  </>
+                )}
+              </div>
 
-                  <div className={styles.modalActions}>
-                    <button className={mergeClasses(styles.rejectBtn, f.rejectBtn)} onClick={handleReject}>Reject</button>
-                    <button className={mergeClasses(styles.acceptBtn, f.acceptBtn)} onClick={handleAccept}>Accept</button>
-                  </div>
-                </>
+              {countdown > 0 ? (
+                <div className={styles.modalActions}>
+                  <button className={mergeClasses(styles.rejectBtn, f.rejectBtn)} onClick={handleReject}>Reject</button>
+                  <button className={mergeClasses(styles.acceptBtn, f.acceptBtn)} onClick={handleAccept}>Accept</button>
+                </div>
               ) : (
-                <>
-                  <div className={mergeClasses(styles.timerText, f.timerText)}>
-                    <span className={mergeClasses(styles.timerExpired, f.timerExpired)}>Price expired</span>
-                  </div>
-                  <button className={mergeClasses(styles.refreshBtn, f.refreshBtn)} onClick={handleRefreshPrice}>
-                    Refresh Price
-                  </button>
-                </>
+                <div className={styles.modalActions}>
+                  <button className={mergeClasses(styles.refreshBtn, f.refreshBtn)} onClick={handleRefreshPrice}>Refresh Price</button>
+                </div>
               )}
             </>
           )}
